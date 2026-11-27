@@ -122,6 +122,14 @@ GitHub Skills Introduction to GitHub.
 - **No secrets.** The repo contains no API keys, passwords, tokens or credentials
   of any kind. The API serves only public, static, computed data.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the pytest suite and the Vite production build on
+every push and pull request. Note: the workflow file is kept in this repo's
+`.github/workflows/` folder — if it is missing after cloning, add it via the GitHub
+web UI (Actions → New workflow → paste the file), because the CLI token used for the
+first push did not have the `workflow` scope needed to push workflow files.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
