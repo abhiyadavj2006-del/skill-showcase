@@ -21,10 +21,16 @@ from flask import Flask, abort, jsonify, request
 
 from chatbot import UNKNOWN_REPLY, answer as chatbot_answer
 from data import DOWNTIME, FINANCIALS, FINANCIALS_SOURCE, derived_metrics
+from datascience import BA_MODEL
+from security import analyse_email
 
 app = Flask(__name__)
 
 MAX_CHAT_MESSAGE_LEN = 500
+MAX_PHISHING_SUBJECT_LEN = 500
+MAX_PHISHING_BODY_LEN = 20000
+MAX_PHISHING_LINKS = 50
+MAX_PHISHING_ATTACHMENTS = 20
 YEARS = (2023, 2024, 2025)
 
 
@@ -93,6 +99,8 @@ def index():
             "GET /health": "liveness check",
             "GET /api/downtime": "Daikibo telemetry downtime aggregates",
             "GET /api/financials": "10-K figures + derived ratios (?company=&year=)",
+            "GET /api/datascience": "British Airways booking model: metrics + recommendation",
+            "POST /api/phishing/analyse": "rule-based phishing-risk analyser {\"sender\", \"subject\", \"body\", \"links\"?, \"attachments\"?}",
             "POST /api/chat": "rule-based financial chatbot {\"message\": str}",
         },
     })
@@ -152,6 +160,57 @@ def financials():
             abort(400, description="year must be one of 2023, 2024, 2025, got {}.".format(year))
     companies = {company} if company is not None else None
     return jsonify(_financials_payload(companies=companies, year=year))
+
+
+@app.get("/api/datascience")
+def datascience():
+    return jsonify(BA_MODEL)
+
+
+@app.post("/api/phishing/analyse")
+def phishing_analyse():
+    if not request.is_json:
+        abort(400, description="Send a JSON body: "
+              "{\"sender\": \"...\", \"subject\": \"...\", \"body\": \"...\"}.")
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        abort(400, description="Body must be a JSON object.")
+    sender = body.get("sender")
+    subject = body.get("subject")
+    text = body.get("body")
+    links = body.get("links", [])
+    attachments = body.get("attachments", [])
+    if not isinstance(sender, str) or not sender.strip():
+        abort(400, description="\"sender\" must be a non-empty string.")
+    if not isinstance(subject, str) or not subject.strip():
+        abort(400, description="\"subject\" must be a non-empty string.")
+    if not isinstance(text, str) or not text.strip():
+        abort(400, description="\"body\" must be a non-empty string.")
+    if len(subject) > MAX_PHISHING_SUBJECT_LEN:
+        abort(400, description="\"subject\" must be at most {} characters."
+              .format(MAX_PHISHING_SUBJECT_LEN))
+    if len(text) > MAX_PHISHING_BODY_LEN:
+        abort(400, description="\"body\" must be at most {} characters."
+              .format(MAX_PHISHING_BODY_LEN))
+    if not isinstance(links, list) \
+            or not all(isinstance(link, str) for link in links):
+        abort(400, description="\"links\" must be a list of strings.")
+    if len(links) > MAX_PHISHING_LINKS:
+        abort(400, description="\"links\" must have at most {} entries."
+              .format(MAX_PHISHING_LINKS))
+    if not isinstance(attachments, list) \
+            or not all(isinstance(name, str) for name in attachments):
+        abort(400, description="\"attachments\" must be a list of strings.")
+    if len(attachments) > MAX_PHISHING_ATTACHMENTS:
+        abort(400, description="\"attachments\" must have at most {} entries."
+              .format(MAX_PHISHING_ATTACHMENTS))
+    return jsonify(analyse_email({
+        "sender": sender,
+        "subject": subject,
+        "body": text,
+        "links": links,
+        "attachments": attachments,
+    }))
 
 
 @app.post("/api/chat")

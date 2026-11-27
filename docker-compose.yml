@@ -1,0 +1,19 @@
+# Run the whole showcase with one command:  docker compose up
+# API on http://localhost:5000, dashboard on http://localhost:5173.
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+  web:
+    build: ./web
+    ports:
+      - "5173:5173"
+    environment:
+      # The dashboard runs in the browser, so it must call the API on
+      # localhost (not on the internal compose hostname "api").
+      - VITE_API_URL=http://localhost:5000
+    depends_on:
+      - api

@@ -177,6 +177,68 @@ td:first-child {
   border-radius: 8px;
 }
 
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-field input,
+.form-field textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #c9ced6;
+  border-radius: 8px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.score {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.level {
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.level-low {
+  background: #1e8e3e;
+}
+
+.level-medium {
+  background: #b06000;
+}
+
+.level-high {
+  background: #b3261e;
+}
+
+.warning {
+  background: #fff4e5;
+  border: 1px solid #f0c36d;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
 footer {
   margin-top: 20px;
   color: #666;
