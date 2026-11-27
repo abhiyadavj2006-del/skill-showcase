@@ -129,8 +129,8 @@ curl -X POST http://localhost:5000/api/chat \
 
 | Module | Skill it demonstrates | Backed by |
 | ------ | --------------------- | --------- |
-| `api/` downtime endpoint | Python data analysis, REST API design | Deloitte Data Analytics (in progress — Task 1 dashboard completed 27 Nov 2026) |
-| `api/` financials endpoint | Data extraction from 10-K filings, ratio analysis | BCG GenAI (complete 27 Nov 2026); BCG Data Science (in progress) |
+| `api/` downtime endpoint | Python data analysis, REST API design | Deloitte Data Analytics (complete 27 Nov 2026) |
+| `api/` financials endpoint | Data extraction from 10-K filings, ratio analysis | BCG GenAI (complete 27 Nov 2026); BCG Data Science (complete 27 Nov 2026) |
 | `api/` chatbot | Rule-based chatbot, Python | BCG GenAI Task 2 (complete 27 Nov 2026) |
 | `api/` phishing analyser | Cybersecurity: phishing detection, input validation | Mastercard Cybersecurity (complete 27 Nov 2026); Deloitte Australia Cyber; Cisco Introduction to Cybersecurity |
 | `api/` data-science endpoint | ML model evaluation, honest reporting of metrics | British Airways Data Science (complete 19 Nov 2026) |
@@ -157,8 +157,8 @@ curl -X POST http://localhost:5000/api/chat \
 | Mastercard Cybersecurity (Forage) | Complete 27 Nov 2026 | `api/` phishing analyser (Stop–Check–Report) |
 | BCG GenAI (Forage) | Complete 27 Nov 2026 | `api/` financials + chatbot |
 | Y Combinator Working as a Software Engineer at a Start Up (Forage) | Complete 27 Nov 2026 | `web/` dashboard (React) + `api/` REST design |
-| BCG Data Science (Forage) | In progress | `api/` financials (data extraction and analysis) — not claimed complete |
-| Deloitte Data Analytics (Forage) | In progress | `api/` downtime endpoint (Task 1 dashboard) — not claimed complete |
+| BCG Data Science (Forage) | Complete 27 Nov 2026 | `api/` financials (data extraction and analysis) |
+| Deloitte Data Analytics (Forage) | Complete 27 Nov 2026 | `api/` downtime endpoint (downtime analysis) |
 | Google Cloud ACE learning path (Google Skills) | Complete 13 Nov 2026 | `Dockerfile` + `docker-compose.yml` + Deploy section (cloud deployment) |
 | GeeksforGeeks × Google Cloud badges (5) | Complete 12 Nov 2026 | `Dockerfile` + `docker-compose.yml` (cloud skills) |
 | Cisco Introduction to Cybersecurity | Complete 2026 | `api/` phishing analyser |
@@ -188,9 +188,9 @@ No certificate is listed without something in the repo that backs it.
 - **The British Airways model is not deployed.** Its metrics are reported exactly as
   measured, and the recommendation stands: do not deploy as-is, because 1.4% recall
   misses almost all actual bookings.
-- **Two simulations are still in progress and are not claimed complete:** BCG Data
-  Science and Deloitte Data Analytics. Only the parts actually finished (BCG GenAI
-  financials, the Deloitte downtime dashboard) are in this repo.
+- **All 15 Forage simulations are now complete (27 Nov 2026).** The BCG Data Science
+  model is not deployed either — its 8.45% recall is reported honestly in the
+  forage-simulations repo, same as the British Airways model below.
 - **No secrets.** The repo contains no API keys, passwords, tokens or credentials
   of any kind. The API serves only public, static, computed data.
 
